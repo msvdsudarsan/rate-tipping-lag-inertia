@@ -1,0 +1,22 @@
+Pmax = 1: t0 = 0.18570 s, T1/t0 = 2.639, T3/t0 = 37.696, droop gain = 0.2857, wn = 0.6602
+A. Critical ramp rate (70 rates in [0.03, 60]; rise time 12-88 % = 2 t0 / r)
+  zeta = 0.0453, c = 0.0598, none : slip fraction 0.543; safe->slip at r = 0.9642 (rise 0.385 s)
+  zeta = 0.0453, c = 0.0598, lag  : slip fraction 0.000; no slip at any tested rate
+  zeta = 0.0453, c = 0.0598, tgov1: slip fraction 0.000; no slip at any tested rate
+  zeta = 0.0922, c = 0.1217, none : slip fraction 0.500; safe->slip at r = 1.4055 (rise 0.264 s)
+  zeta = 0.0922, c = 0.1217, lag  : slip fraction 0.000; no slip at any tested rate
+  zeta = 0.0922, c = 0.1217, tgov1: slip fraction 0.000; no slip at any tested rate
+B. Shortest T1 with no slip for rise times 6 ms to 0.74 s (16 rates in [0.5, 60])
+  zeta = 0.0453, lag  : critical T1 = 0.1844 s (tau = 0.993), benchmark T1 / critical = 2.66
+  zeta = 0.0453, tgov1: no slip even at T1 = 0.005 s
+  zeta = 0.0922, lag  : critical T1 = 0.1226 s (tau = 0.660), benchmark T1 / critical = 4.00
+  zeta = 0.0922, tgov1: no slip even at T1 = 0.005 s
+C. Sensitivity to Pmax (30 rates in [0.03, 60])
+  Pmax = 0.95, tau = 2.572, zeta = 0.0453: none: safe->slip at r = 0.540 (rise 0.706 s), lag: no slip
+  Pmax = 0.95, tau = 2.572, zeta = 0.0922: none: safe->slip at r = 0.606 (rise 0.629 s), lag: no slip
+  Pmax = 1.0, tau = 2.639, zeta = 0.0453: none: safe->slip at r = 0.964 (rise 0.385 s), lag: no slip
+  Pmax = 1.0, tau = 2.639, zeta = 0.0922: none: safe->slip at r = 1.405 (rise 0.264 s), lag: no slip
+  Pmax = 1.25, tau = 2.950, zeta = 0.0453: none: no slip, lag: no slip
+  Pmax = 1.25, tau = 2.950, zeta = 0.0922: none: no slip, lag: no slip
+  Pmax = 1.5, tau = 3.232, zeta = 0.0453: none: no slip, lag: no slip
+  Pmax = 1.5, tau = 3.232, zeta = 0.0922: none: no slip, lag: no slip
