@@ -1,0 +1,4 @@
+grid points: 360, tau in [0.002, 6.0]
+strictly increasing on grid: True, smallest increment 3.275961e-03
+Lc > 2 everywhere: True
+Lc < 2 + 4 tau everywhere: True

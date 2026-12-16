@@ -1,0 +1,12 @@
+Lambda 2.5  c*-c 4.0e-04  edges 0.6233278 0.6842938 ok True True  W^2/(c*-c) = 9.292  predicted 8/|C''| = 9.281
+Lambda 2.5  c*-c 1.0e-04  edges 0.6382128 0.6686752 ok True True  W^2/(c*-c) = 9.280  predicted 8/|C''| = 9.281
+Lambda 2.5  c*-c 2.5e-05  edges 0.6457430 0.6609616 ok True True  W^2/(c*-c) = 9.264  predicted 8/|C''| = 9.281
+Lambda 3.0  c*-c 4.0e-04  edges 0.8678860 0.9265916 ok True True  W^2/(c*-c) = 8.616  predicted 8/|C''| = 8.608
+Lambda 3.0  c*-c 1.0e-04  edges 0.8819954 0.9113344 ok True True  W^2/(c*-c) = 8.608  predicted 8/|C''| = 8.608
+Lambda 3.0  c*-c 2.5e-05  edges 0.8891900 0.9038530 ok True True  W^2/(c*-c) = 8.600  predicted 8/|C''| = 8.608
+Lambda 4.0  c*-c 4.0e-04  edges 1.4120028 1.4685827 ok True True  W^2/(c*-c) = 8.003  predicted 8/|C''| = 7.986
+Lambda 4.0  c*-c 1.0e-04  edges 1.4252479 1.4535096 ok True True  W^2/(c*-c) = 7.987  predicted 8/|C''| = 7.986
+Lambda 4.0  c*-c 2.5e-05  edges 1.4321000 1.4462007 ok True True  W^2/(c*-c) = 7.953  predicted 8/|C''| = 7.986
+Lambda 5.0  c*-c 4.0e-04  edges 1.9881039 2.0436119 ok True True  W^2/(c*-c) = 7.703  predicted 8/|C''| = 7.640
+Lambda 5.0  c*-c 1.0e-04  edges 2.0008212 2.0284104 ok True True  W^2/(c*-c) = 7.612  predicted 8/|C''| = 7.640
+Lambda 5.0  c*-c 2.5e-05  edges 2.0075531 2.0210576 ok True True  W^2/(c*-c) = 7.295  predicted 8/|C''| = 7.640
