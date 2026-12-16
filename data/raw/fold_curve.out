@@ -1,0 +1,11 @@
+tau 0.8000  c_edge 0.0576149498  ok True
+tau 0.8200  c_edge 0.0596792947  ok True
+tau 0.8400  c_edge 0.0611721235  ok True
+tau 0.8600  c_edge 0.0621567706  ok True
+tau 0.8800  c_edge 0.0626875743  ok True
+tau 0.9000  c_edge 0.0628117343  ok True
+tau 0.9200  c_edge 0.0625706423  ok True
+tau 0.9400  c_edge 0.0620008683  ok True
+tau 0.9600  c_edge 0.0611349144  ok True
+tau 0.9800  c_edge 0.0600018056  ok True
+tau 1.0000  c_edge 0.0586275630  ok True

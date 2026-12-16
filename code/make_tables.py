@@ -1,4 +1,8 @@
 """Generate LaTeX tables and numbers.tex from the CSV/raw outputs in ../data."""
+def sci(x):
+    m, e = ('%.0e' % x).split('e')
+    return '%s\\times10^{%d}' % (m, int(e))
+
 import csv, re, numpy as np, os, glob
 D = '../data/'; O = '../'
 def tex_num(x, nd=10): return ('%.' + str(nd) + 'f') % x
@@ -7,13 +11,13 @@ rows = list(csv.DictReader(open(D+'table_T1prime_ramp.csv')))
 with open(O+'tab_ramp.tex', 'w') as f:
     f.write('\\begin{tabular}{rccc}\\toprule\n$Q$ & $\\Lc(Q)$ closed form & $\\Lc(Q)$ ODE bisection & $|\\text{diff}|$\\\\\\midrule\n')
     for r in rows:
-        f.write('%g & %s & %s & $%.0e$\\\\\n' % (float(r['Q']), tex_num(float(r['Lambda_c_closed'])), tex_num(float(r['Lambda_c_ODE'])), max(float(r['abs_diff']), 1e-16)))
+        f.write('%g & %s & %s & $%s$\\\\\n' % (float(r['Q']), tex_num(float(r['Lambda_c_closed'])), tex_num(float(r['Lambda_c_ODE'])), sci(max(float(r['abs_diff']), 1e-16))))
     f.write('\\bottomrule\\end{tabular}\n')
 rows = list(csv.DictReader(open(D+'table_T1_filtered.csv')))
 with open(O+'tab_filtered.tex', 'w') as f:
     f.write('\\begin{tabular}{rccc}\\toprule\n$\\tau$ & $j_{2\\tau-1,1}^2/(4\\tau)$ & ODE bisection & $|\\text{diff}|$\\\\\\midrule\n')
     for r in rows:
-        f.write('%g & %s & %s & $%.0e$\\\\\n' % (float(r['tau']), tex_num(float(r['Lambda_c_Bessel'])), tex_num(float(r['Lambda_c_ODE'])), float(r['abs_diff'])))
+        f.write('%g & %s & %s & $%s$\\\\\n' % (float(r['tau']), tex_num(float(r['Lambda_c_Bessel'])), tex_num(float(r['Lambda_c_ODE'])), sci(float(r['abs_diff']))))
     f.write('\\bottomrule\\end{tabular}\n')
 # ---------- inertia table
 rows = list(csv.DictReader(open(D+'table_T2_inertia.csv')))
@@ -80,5 +84,27 @@ with open(O+'tab_W.tex','w') as f:
     for r in _rows:
         c=float(r[0])
         if c in (0.046,0.05,0.054,0.058,0.06,0.062):
-            W=float(r[3])-float(r[2]); f.write('%.3f & %.4f & %.2f\\\\\n'%(c,W,W*W/(0.0628-c)))
+            W=float(r[3])-float(r[2]); f.write('%.3f & %.4f & %.2f\\\\\n'%(c,W,W*W/(0.062817-c)))
     f.write('\\bottomrule\\end{tabular}\n')
+
+# ---------- tables from the boundary-value computation (fold_all.out, fold_width.out)
+import re as _re
+_b = {}
+for _l in open(D+'raw/fold_all.out'):
+    _m = _re.match(r"Lambda ([\d.]+)\s+tau_f ([\d.]+)\s+c\* ([\d.]+)\s+C'' (-?[\d.]+)", _l)
+    if _m: _b[float(_m.group(1))] = tuple(float(_m.group(i)) for i in (2, 3, 4))
+_w = {}
+for _l in open(D+'raw/fold_width.out'):
+    _m = _re.match(r"Lambda ([\d.]+)\s+c\*-c ([\d.e+-]+).*W\^2/\(c\*-c\) = ([\d.]+)", _l)
+    if _m and abs(float(_m.group(2))-1e-4) < 1e-9: _w[float(_m.group(1))] = float(_m.group(3))
+with open(O+'tab_cstar.tex', 'w') as f:
+    f.write('\\begin{tabular}{ccccc}\\toprule\n$\\Lambda$ & $c^*$ Method~1 & $c^*$ Method~2 & $c^*$ BVP & $\\tau_f$ (BVP)\\\\\\midrule\n')
+    for L in sorted(m1):
+        f.write('%.1f & %.5f & %.5f & %.5f & %.3f\\\\\n' % (L, m1[L], m2[L], _b[L][1], _b[L][0]))
+    f.write('\\bottomrule\\end{tabular}\n')
+with open(O+'tab_fold.tex', 'w') as f:
+    f.write('\\begin{tabular}{ccccc}\\toprule\n$\\Lambda$ & $c^*$ & $C^{\\prime\\prime}(\\tau_f)$ & $8/|C^{\\prime\\prime}|$ & $W^2/(c^*-c)$\\\\\\midrule\n')
+    for L in sorted(_b):
+        f.write('%.1f & %.6f & %.3f & %.2f & %.2f\\\\\n' % (L, _b[L][1], _b[L][2], 8/abs(_b[L][2]), _w[L]))
+    f.write('\\bottomrule\\end{tabular}\n')
+print('bvp tables written')
