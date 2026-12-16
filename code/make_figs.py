@@ -6,6 +6,7 @@ plt.rcParams.update({'font.size': 9, 'axes.spines.top': False, 'axes.spines.righ
                      'pdf.fonttype': 42})
 OI = ['#0072B2', '#D55E00', '#009E73', '#CC79A7', '#E69F00', '#56B4E9']
 D = '../data/'; F = '../figs/'
+import os; os.makedirs(F, exist_ok=True)
 # ---- Fig 1: exact thresholds
 fig, ax = plt.subplots(1, 2, figsize=(7.2, 2.9))
 taus = np.linspace(0.02, 4.5, 200); lc = [Lam_c_bessel(t) for t in taus]
