@@ -2,9 +2,16 @@
 
 This repository holds the code and numerical data behind the article "Rate-induced tipping with lagged forcing and inertia: exact thresholds and a closing window" (S. V. D. S. Madhyannapu). The manuscript itself is not included.
 
-Requirements: Python 3 with numpy, scipy, mpmath and matplotlib. Run every script from the `code/` folder; results go to `../data` and `../figs`, and existing result files are overwritten.
+Requirements: Python 3 with numpy, scipy, mpmath and matplotlib. Tested with Python 3.13.18, numpy 2.5.3, scipy 1.18.1, mpmath 1.4.1 and matplotlib 3.11.2. Run every script from the `code/` folder; results go to `../data` and `../figs`, and existing result files are overwritten.
+
+## Suggested order
+1. `t1_check.py`, `bounds_check.py`, `ratio_check.py`, `sturm_check.py`, `watson_check.py` (exact results).
+2. `worked_examples.py`, `design_rule.py`, `swing_check.py` (worked examples and application).
+3. The long runs below, then `make_tables.py` and `make_figs_aip.py`.
 
 ## Quick checks (seconds to a few minutes)
+Measured wall-clock times on a 4-core Linux machine: `worked_examples.py`, `bounds_check.py`, `ratio_check.py` about 5 s each; `t1_check.py` about 10 s; `sturm_check.py` about 20 s; `watson_check.py` about 30 s; `swing_check.py` about 70 s; `design_rule.py` about 3 min.
+
 - `t1_check.py`: exact thresholds of Theorems 1 and 2 against bisection on the ODE (Tables II and III).
 - `bounds_check.py`: Theorem 3 on 360 lags in [0.002, 6]; checks that the threshold increases and that 2 < Lc(tau) < 2 + 4 tau. Output: `data/bounds_check.txt`.
 - `watson_check.py`: Watson's formula for the derivative of a Bessel zero against finite differences, including negative orders.
@@ -22,7 +29,9 @@ Requirements: Python 3 with numpy, scipy, mpmath and matplotlib. Run every scrip
 
 ## Tables and figures
 - `make_tables.py` writes the LaTeX tables and `numbers.tex` from the saved results in `data/`.
-- `make_figs_aip.py` writes the four figures; `make_figs.py` and `make_graphical_abstract.py` write the alternative figures and the highlight image.
+- `make_figs_aip.py` writes the four figures of the article; run `make_tables.py` first, because Fig. 3 reads `numbers.tex`. `make_figs.py` writes alternative versions of the figures.
+- `make_graphical_abstract.py` writes the highlight image, `figs/highlight_image.tif` and `figs/highlight_image.jpg`, at 8.0139 in by 6.2739 in and 300 dpi.
+- The figure scripts create the `figs/` folder if it does not exist.
 
 `data/raw` holds the raw outputs behind the c* tables, the fold computations and the remainder coefficients.
 
