@@ -1,0 +1,35 @@
+EXAMPLE 1: total shift Lambda = 5, overdamped model
+ instantaneous step: u jumps from -1 to 4.0 > 1, so the system tips (threshold 2)
+ smallest safe lag tau* = 1.935210  (root of j_{2tau-1,1}^2/(4 tau) = 5)
+  tau=1.50 nu=2.00 j_nu1=5.135622 Lc=4.395769  Lambda<Lc? False  ODE: max u=16151467337349.4062 at t=2.241 tips=True
+  tau=1.90 nu=2.80 j_nu1=6.134659 Lc=4.951847  Lambda<Lc? False  ODE: max u=8272771371208.9160 at t=4.108 tips=True
+  tau=2.00 nu=3.00 j_nu1=6.380162 Lc=5.088308  Lambda<Lc? True  ODE: max u=0.4925 at t=2.341 tips=False
+  tau=2.50 nu=4.00 j_nu1=7.588342 Lc=5.758294  Lambda<Lc? True  ODE: max u=0.0156 at t=1.754 tips=False
+ safety margin at tau=2: Lc(2)/5 - 1 = 0.0177
+EXAMPLE 2: peak-rate bound (ramp that stops is the fastest-to-tip input of given total shift)
+ ramp that stops with total shift 5 tips iff Q > m_c(5) = 1.310135 ; ramp duration 3.816400
+   check: tips_ramp(1.001 m_c)=True, tips_ramp(0.999 m_c)=False
+ a design that only keeps the peak rate Lambda/tau below m_c needs tau >= 3.816400 ; exact tau* = 1.935210 ; ratio 1.9721
+   tau   Lc(tau)   peak rate Lc/tau   m_c(Lc)   ratio peak/m_c
+   0.25  2.467401  9.869604  3.667326  2.6912
+   0.50  2.891593  5.783186  2.321489  2.4912
+   1.00  3.670493  3.670493  1.641524  2.2360
+   2.00  5.088308  2.544154  1.298674  1.9590
+   5.00  8.916867  1.783373  1.097451  1.6250
+  10.00  14.808760  1.480876  1.037372  1.4275
+EXAMPLE 3: inertia, Lambda=5, c=10
+ theta0=1.93520988 kappa=0.543533 (adjoint denominator -1.3660)
+ overdamped lag c*theta0 = 19.352099 ; corrected c*theta0+kappa/c = 19.406452
+ full 3-D system, bisection (36 steps): tau* = 19.407936
+ error of overdamped value -5.58e-02 ; error of corrected value -1.48e-03
+EXAMPLE 4: swing equation in physical units (assumed illustrative data)
+ H=5.0 s, f=50 Hz, Pmax=1.0 p.u. -> time unit t0=sqrt(2H/(omega_s Pmax)) = 0.1784 s
+  dimensionless lag 0.50 = 0.089 s
+  dimensionless lag 1.00 = 0.178 s
+  dimensionless lag 2.00 = 0.357 s
+  dimensionless lag 4.00 = 0.714 s
+ small-oscillation frequency at P=0.9: 0.6602 (dimensionless) = 0.589 Hz ; period 1.698 s
+  damping c=0.05 -> damping ratio c/(2 Omega) = 0.0379
+  damping c=0.15 -> damping ratio c/(2 Omega) = 0.1136
+  c=0.15, no lag: r_c=0.9200, 12-88% rise time 2/r_c = 2.174 = 0.388 s
+  c=0.05, no lag: r_c=0.6905, 12-88% rise time 2/r_c = 2.896 = 0.517 s

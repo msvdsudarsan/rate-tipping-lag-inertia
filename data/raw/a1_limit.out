@@ -1,0 +1,36 @@
+Lambda 2.5 c 0.06 a1 0.333514017 True
+Lambda 2.5 c 0.048 a1 0.332098758 True
+Lambda 2.5 c 0.036 a1 0.330690425 True
+Lambda 2.5 c 0.024 a1 0.329289000 True
+Lambda 2.5 c 0.016 a1 0.328358547 True
+Lambda 2.5 c 0.012 a1 0.327894468 True
+Lambda 2.5 c 0.008 a1 0.327431153 True
+Lambda 2.5 c 0.006 a1 0.327199782 True
+Lambda 2.5 c 0.004 a1 0.326968601 True
+Lambda 2.5 c 0.003 a1 0.326853082 True
+Lambda 2.5 c 0.002 a1 0.326737611 True
+Lambda 2.5: a1(0) = 0.326507 (quadratic fit on c<=0.016), slope 0.1154; 2/pi = 0.636620
+Lambda 3.0 c 0.06 a1 0.650609279 True
+Lambda 3.0 c 0.048 a1 0.647762270 True
+Lambda 3.0 c 0.036 a1 0.644930929 True
+Lambda 3.0 c 0.024 a1 0.642115197 True
+Lambda 3.0 c 0.016 a1 0.640246685 True
+Lambda 3.0 c 0.012 a1 0.639315015 True
+Lambda 3.0 c 0.008 a1 0.638385066 True
+Lambda 3.0 c 0.006 a1 0.637920737 True
+Lambda 3.0 c 0.004 a1 0.637456837 True
+Lambda 3.0 c 0.003 a1 0.637225048 True
+Lambda 3.0 c 0.002 a1 0.636993366 True
+Lambda 3.0: a1(0) = 0.636530 (quadratic fit on c<=0.016), slope 0.2314; 2/pi = 0.636620
+Lambda 4.0 c 0.06 a1 1.277358629 True
+Lambda 4.0 c 0.048 a1 1.271512646 True
+Lambda 4.0 c 0.036 a1 1.265703430 False
+Lambda 4.0 c 0.024 a1 1.267713625 True
+Lambda 4.0 c 0.016 a1 1.259355014 True
+Lambda 4.0 c 0.012 a1 1.256005355 True
+Lambda 4.0 c 0.008 a1 1.253107893 True
+Lambda 4.0 c 0.006 a1 1.251811789 True
+Lambda 4.0 c 0.004 a1 1.250389681 True
+Lambda 4.0 c 0.003 a1 1.249915269 True
+Lambda 4.0 c 0.002 a1 1.249441106 True
+Lambda 4.0: a1(0) = 1.248332 (quadratic fit on c<=0.016), slope 0.4976; 2/pi = 0.636620
