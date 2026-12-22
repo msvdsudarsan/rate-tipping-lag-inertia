@@ -4,6 +4,23 @@ This repository holds the code and numerical data behind the article "Rate-induc
 
 Requirements: Python 3 with numpy, scipy, mpmath and matplotlib. Tested with Python 3.13.18, numpy 2.5.3, scipy 1.18.1, mpmath 1.4.1 and matplotlib 3.11.2. Run every script from the `code/` folder; results go to `../data` and `../figs`, and existing result files are overwritten.
 
+## What the article shows
+The article studies rate-induced tipping in the shifted saddle-node normal form u' = u^2 - 1 + q(t) when the input does not reach the system as a clean step or ramp but passes through a first-order lag, as happens with a turbine, a governor, an actuator or a thermal mass, and when the system also has inertia. Its main results are:
+
+- **Exact threshold for a lagged step (Theorem 2).** For tau q' = Lambda - q the system tips exactly when the total shift exceeds Lc(tau) = j^2_{2tau-1,1}/(4 tau), where j_{nu,1} is the first positive zero of the Bessel function J_nu. The closed form agrees with direct integration of the model to about 10^-13.
+- **Bounds and monotonicity (Theorem 3).** 2 < Lc(tau) < 2 + 4 tau, and Lc increases strictly with the lag for every tau > 0. Inverted, this gives the shortest safe lag for a given shift: 1.94 relaxation times for a shift of 5, about half of what a design based on the peak input rate asks for.
+- **Inertia with strong damping (Result 1).** An adjoint integral gives the leading correction kappa(Lambda)/c to the critical lag; in the worked example it lowers the relative error against the full system from 2.9 x 10^-3 to 7.6 x 10^-5.
+- **Inertia with weak damping (Proposition 1).** A window of dangerous lags appears between two safe ranges and closes at a critical damping c*(Lambda) in every case computed; under a non-degeneracy condition its width follows a square-root law, and the predicted width constants agree with the measured ones to within 0.1% (Lambda = 2.5, 3, 4) and 0.4% (Lambda = 5).
+- **Application (Example 4).** A swing equation built on the published data of generator 1 and its TGOV1 turbine-governor in the Kundur two-area test system (Cui, Li and Tomsovic, IEEE Trans. Power Syst. 36, 1373, 2021). Without governor dynamics the machine loses synchronism when its power setpoint rises in less than 0.39 s (damping ratio 4.5%) or 0.26 s (9.2%); the test system's own governor lag of 0.49 s prevents this at every tested ramp rate, about 2.7 and 4.0 times the shortest safe lag.
+
+## Which script gives which result
+- Fig. 1 (exact thresholds), Tables II and III: `t1_check.py`, `bounds_check.py`, then `make_figs_aip.py`.
+- Fig. 2 (inertial correction), Table IV: `t2_check.py`, `t2_remainder_scaling.py`.
+- Fig. 3 (window of dangerous lags), Tables V to VII: `p3_map.py`, `p3_window_continuation.py`, `p3_cstar_method1.py`, `p3_cstar_method2.py`, `fold_bvp.py`, `fold_curve.py`, `fold_all.py`, `fold_width.py`.
+- Fig. 4 and Table VIII (swing equation): `swing_check.py`.
+- Table IX (peak-rate design) and the worked examples: `design_rule.py`, `worked_examples.py`.
+- Table X (two-area test system and its governor): `swing_tgov1.py`.
+
 ## Suggested order
 1. `t1_check.py`, `bounds_check.py`, `ratio_check.py`, `sturm_check.py`, `watson_check.py` (exact results).
 2. `worked_examples.py`, `design_rule.py`, `swing_check.py`, `swing_tgov1.py` (worked examples and application).
