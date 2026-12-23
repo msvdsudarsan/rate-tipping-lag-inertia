@@ -63,8 +63,10 @@ p(" full 3-D system, bisection (36 steps): tau* = %.6f" % full)
 p(" error of overdamped value %.2e ; error of corrected value %.2e" % (c*th0-full, pred-full))
 
 # ---------- Example 4 ----------
-p("EXAMPLE 4: swing equation in physical units (assumed illustrative data)")
-H, f, Pmax = 5.0, 50.0, 1.0
+p("EXAMPLE 4: swing equation in physical units, generator 1 of the two-area test system")
+p(" data: Cui, Li and Tomsovic (2021), Tables A6 and A8; 60 Hz rating of the ANDES case file kundur_full.json")
+p(" (the governor results of Example 4 and Table X come from swing_tgov1.py)")
+H, f, Pmax = 6.5, 60.0, 1.0
 ws = 2*np.pi*f; t0 = np.sqrt(2*H/(ws*Pmax))
 p(" H=%.1f s, f=%.0f Hz, Pmax=%.1f p.u. -> time unit t0=sqrt(2H/(omega_s Pmax)) = %.4f s" % (H, f, Pmax, t0))
 for tau in [0.5, 1.0, 2.0, 4.0]:

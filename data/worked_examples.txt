@@ -22,14 +22,16 @@ EXAMPLE 3: inertia, Lambda=5, c=10
  overdamped lag c*theta0 = 19.352099 ; corrected c*theta0+kappa/c = 19.406452
  full 3-D system, bisection (36 steps): tau* = 19.407936
  error of overdamped value -5.58e-02 ; error of corrected value -1.48e-03
-EXAMPLE 4: swing equation in physical units (assumed illustrative data)
- H=5.0 s, f=50 Hz, Pmax=1.0 p.u. -> time unit t0=sqrt(2H/(omega_s Pmax)) = 0.1784 s
-  dimensionless lag 0.50 = 0.089 s
-  dimensionless lag 1.00 = 0.178 s
-  dimensionless lag 2.00 = 0.357 s
-  dimensionless lag 4.00 = 0.714 s
- small-oscillation frequency at P=0.9: 0.6602 (dimensionless) = 0.589 Hz ; period 1.698 s
+EXAMPLE 4: swing equation in physical units, generator 1 of the two-area test system
+ data: Cui, Li and Tomsovic (2021), Tables A6 and A8; 60 Hz rating of the ANDES case file kundur_full.json
+ (the governor results of Example 4 and Table X come from swing_tgov1.py)
+ H=6.5 s, f=60 Hz, Pmax=1.0 p.u. -> time unit t0=sqrt(2H/(omega_s Pmax)) = 0.1857 s
+  dimensionless lag 0.50 = 0.093 s
+  dimensionless lag 1.00 = 0.186 s
+  dimensionless lag 2.00 = 0.371 s
+  dimensionless lag 4.00 = 0.743 s
+ small-oscillation frequency at P=0.9: 0.6602 (dimensionless) = 0.566 Hz ; period 1.767 s
   damping c=0.05 -> damping ratio c/(2 Omega) = 0.0379
   damping c=0.15 -> damping ratio c/(2 Omega) = 0.1136
-  c=0.15, no lag: r_c=0.9200, 12-88% rise time 2/r_c = 2.174 = 0.388 s
-  c=0.05, no lag: r_c=0.6905, 12-88% rise time 2/r_c = 2.896 = 0.517 s
+  c=0.15, no lag: r_c=0.9200, 12-88% rise time 2/r_c = 2.174 = 0.404 s
+  c=0.05, no lag: r_c=0.6905, 12-88% rise time 2/r_c = 2.896 = 0.538 s

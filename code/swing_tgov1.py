@@ -2,7 +2,8 @@
 
 Data (generator 1 and its governor): M = 2H = 13 s, fn = 60 Hz, R = 0.05, T1 = 0.49 s,
 T2 = 2.1 s, T3 = 7 s, VMIN = 0.4, VMAX = 33 (Cui, Li and Tomsovic, IEEE Trans. Power Syst. 36,
-1373 (2021), Tables A6 and A8; case file kundur_full.json of the ANDES package).
+1373 (2021), Tables A6 and A8; case file kundur_full.json of the ANDES package,
+version of commit 0298a9f, https://github.com/CURENT/andes/blob/0298a9f/andes/cases/kundur/kundur_full.json).
 Damping ratios 4.53 % and 9.22 %: the two least-damped modes in Table III of the same paper.
 Single machine against a strong grid with transfer limit Pmax (machine base), setpoint raised
 from 0.4 to 0.9 per unit by a tanh ramp. Loss of synchronism = rotor angle crossing pi.
