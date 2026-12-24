@@ -2,7 +2,9 @@
 Example 1: design of a lag for a total shift Lambda=5 in the overdamped model.
 Example 2: comparison with the peak-rate bound of the ramp that stops.
 Example 3: inertial correction of the design lag (Lambda=5, c=10), checked on the full system.
-Example 4: swing equation in physical units (assumed illustrative machine data).
+Example 4: unit conversion of the swing equation with the published data of generator 1
+of the two-area test system (H = 6.5 s, 60 Hz; Cui, Li and Tomsovic 2021, Tables A6 and A8).
+The governor results of Example 4 and Table X are produced by swing_tgov1.py.
 Writes ../data/worked_examples.txt"""
 import numpy as np, mpmath as mp
 from scipy.integrate import solve_ivp
