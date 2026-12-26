@@ -67,7 +67,7 @@ Measured wall-clock times on a 4-core Linux machine: `worked_examples.py`, `boun
 `data/raw` holds the raw outputs behind the c* tables, the fold computations and the remainder coefficients.
 
 ## Citation
-Please cite the article if you use this code. A versioned archive will be deposited in Zenodo upon acceptance.
+Please cite the article if you use this code. The code and data used in the paper are archived in Zenodo as release v1.0.0, https://doi.org/10.5281/zenodo.25626293.
 
 ## License
 MIT (see `LICENSE`).
